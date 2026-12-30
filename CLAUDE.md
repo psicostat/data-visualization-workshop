@@ -16,9 +16,11 @@ There are no tests or linters.
 
 This is a Quarto website, configured in `_quarto.yml`. `index.qmd` is still the Quarto placeholder page and there is no workshop content yet.
 
-- `docs/` is the render output and is not gitignored. Never edit it by hand: change the sources and render again.
+- `docs/` is the local render output. It is gitignored: never commit it or edit it by hand.
+- Every push to `main` triggers `.github/workflows/publish.yml`, which renders the site and publishes it to the `gh-pages` branch, served by GitHub Pages. Never edit `gh-pages` by hand.
+- The workflow does not install R. Pages with R code must be rendered locally, and the updated `_freeze/` committed together with the `.qmd`; otherwise the workflow fails. If `_freeze/` has merge conflicts, resolve the `.qmd` and render that page again.
 - Every `.qmd` file is rendered, but a new page only appears in the navbar if it is added under `website: navbar` in `_quarto.yml`.
-- `execute: freeze: auto` re-runs a page's code only when its source file changes. Changes in data or in sourced R scripts do not trigger a re-run on a full `quarto render`; render that page on its own to refresh it. Results are stored in `_freeze/` once pages contain executable code.
+- `execute: freeze: auto` re-runs a page's code only when its source file changes. Changes in data or in sourced R scripts do not trigger a re-run on a full `quarto render`; render that page on its own to refresh it. Results are stored in `_freeze/`, which appears once pages contain executable code.
 - Authors and HTML options are shared by all pages through `_quarto.yml`. The theme list includes `brand`, but there is no `_brand.yml` yet.
 
 ## Source of the workshop plan
