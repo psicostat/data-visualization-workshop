@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+      - "*.qmd"
+      - "!CLAUDE.md"
+
+website:
+  title: "DVW"
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/psicostat/data-visualization-workshop
+        target: _blank
+        aria-label: GitHub
+    left:
+      - href: index.qmd
+        text: home
+
+execute:
+  freeze: auto
+
+author:
+  - name: "Margherita Calderan"
+    email: margherita.calderan@unipd.it
+    orcid: "0009-0005-5668-5162"
+    url: https://mar-cald.github.io
+    affiliations: University of Padova
+  - name: "Filippo Gambarota"
+    email: filippo.gambarota@unipd.it
+    github: filippogambarota
+    orcid: "0000-0002-6666-1747"
+    url: https://gfil.es
+    affiliations: University of Padova
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+    include-in-header:
+      text: |
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
